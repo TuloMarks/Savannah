@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Savanna Premium Cider</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            // Using Inter for modern, clean look
+            display: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['Fira Code', 'monospace'],
+          },
+          colors: {
+            // Updated Savanna Palette
+            dryBlack: '#0A0A0A',     // Deep charcoal/night sky
+            savannaYellow: '#FFD700', // Bright, crisp gold/lemon
+            accentOrange: '#FF8C00',   // Warm African sunset/earth
+          },
+          animation: {
+            'spin-slow': 'spin 20s linear infinite',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          }
+        }
+      }
+    }
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.3/lib/p5.min.js"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;600;900&family=Fira+Code:wght@400&display=swap');
+
+    /* TYPE DESIGN: Outline / Stroke Effect (Changed Gold to Savanna Yellow) */
+    .outline-text {
+      -webkit-text-stroke: 1.5px rgba(255, 215, 0, 0.8); /* Savanna Yellow stroke */
+      color: transparent;
+      transition: all 0.5s ease;
+    }
+    
+    .outline-text:hover {
+      -webkit-text-stroke: 0px;
+      color: #FFD700; /* Solid Savanna Yellow */
+      text-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+    }
+
+    /* Set the body background to the dry black color */
+    body {
+        background-color: #0A0A0A;
+    }
+
+    /* REMOVED: Lemon Image CSS */
+    
+    /* NEW: Custom styling for the hero slider container */
+    .slider-hero-container {
+        /* A glass-like effect using the silk/dryBlack contrast */
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+    }
+  </style>
+</head>
+<body class="bg-dryBlack text-white overflow-x-hidden selection:bg-savannaYellow selection:text-dryBlack">
+
+  <nav class="fixed top-0 left-0 right-0 z-40 border-b border-white/5 bg-dryBlack/80 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+      <div class="flex items-center gap-3 group cursor-pointer">
+        <div class="relative w-10 h-10 flex items-center justify-center">
+          <div class="absolute inset-0 bg-savannaYellow rounded-full opacity-20 group-hover:scale-125 transition duration-500"></div>
+          <div class="absolute inset-0 border border-savannaYellow rounded-full animate-spin-slow border-dashed"></div>
+          <span class="font-display font-black text-savannaYellow text-xs tracking-tighter relative z-10">SVD</span>
+        </div>
+        <span class="font-display font-bold tracking-widest text-sm uppercase">Savanna Dry</span>
+      </div>
+      
+      <div class="hidden md:flex gap-10 text-xs font-mono text-white/50">
+        <a href="#" class="hover:text-savannaYellow hover:scale-110 transition-all duration-300">[ EXPERIENCE ]</a>
+        <a href="#" class="hover:text-savannaYellow hover:scale-110 transition-all duration-300">[ GENERATIVE ]</a>
+        <a href="#" class="hover:text-savannaYellow hover:scale-110 transition-all duration-300">[ CULTURE ]</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="relative min-h-[90vh] w-full flex items-center justify-center pt-32 pb-40 overflow-visible">
+    
+    <div id="p5-container" class="absolute inset-0 z-0 opacity-70"></div>
+    
+    <div class="absolute inset-0 z-10 bg-gradient-to-r from-dryBlack via-transparent to-dryBlack pointer-events-none"></div>
+    <div class="absolute inset-0 z-10 bg-gradient-to-t from-dryBlack/70 via-transparent to-dryBlack pointer-events-none"></div>
+
+    <div class="relative z-20 max-w-7xl w-full mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      
+      <div class="lg:col-span-7 flex flex-col justify-center">
+        <div class="flex items-center gap-2 mb-6 opacity-0 animate-[fadeIn_1s_ease-out_forwards]">
+          <div class="w-2 h-2 bg-accentOrange rounded-full animate-pulse"></div>
+          <span class="font-mono text-xs text-savannaYellow/80 tracking-[0.2em] uppercase">South African Series</span>
+        </div>
+
+        <h1 class="font-display text-6xl md:text-8xl font-black leading-[0.9] tracking-tight mb-8">
+          <span class="block text-white">IT'S DRY, BUT</span>
+          <span class="block relative group cursor-default">
+            <span id="scramble-text" class="outline-text block" data-value="HANDLE">YU CAN HANDLE IT.</span>
+          </span>
+        </h1>
+
+        <p class="font-display text-white/60 text-lg md:text-xl max-w-md leading-relaxed border-l-2 border-savannaYellow/20 pl-6 mb-10">
+          A sharp, crisp experience — <br>
+          <span class="text-savannaYellow">African Heritage</span> meets <span class="text-white">Algorithmic Precision</span>.
+        </p>
+
+        <div class="flex flex-wrap gap-4">
+          <button class="group relative px-8 py-4 bg-savannaYellow text-dryBlack font-bold font-display tracking-wide overflow-hidden rounded-sm transition-all hover:pr-12">
+            <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+            <span class="relative z-10">EXPLORE PRODUCTS</span>
+            <span class="absolute right-4 opacity-0 group-hover:opacity-100 transition-all duration-300">→</span>
+          </button>
+          
+          <button class="px-8 py-4 border border-white/20 text-white hover:border-savannaYellow/50 hover:text-savannaYellow font-mono text-sm tracking-widest transition-all rounded-sm uppercase">
+            Our Story
+          </button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 relative flex flex-col items-center justify-center gap-6 pt-10 lg:pt-0">
+        
+        <div class="absolute w-[500px] h-[500px] border border-white/5 rounded-full animate-spin-slow"></div>
+        <div class="absolute w-[350px] h-[350px] border border-savannaYellow/10 rounded-full animate-[spin_30s_linear_infinite_reverse]"></div>
+
+        <div class="relative w-80 h-96 slider-hero-container rounded-t-full rounded-b-full overflow-hidden p-2 transform transition hover:scale-105 duration-700">
+           <div class="w-full h-full rounded-t-full rounded-b-full overflow-hidden relative bg-dryBlack">
+              <img id="slider-img" 
+                   src="images/savanna_1.png" 
+                   alt="Savanna Product Image"
+                   class="absolute inset-0 w-full h-full object-cover opacity-90 transition-all duration-1000 grayscale hover:grayscale-0 scale-110" />
+              
+              <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black via-black/80 to-transparent">
+                <div class="font-mono text-[10px] text-savannaYellow/80 mb-1">PRODUCT_DATA_25</div>
+                <div class="flex justify-between items-end">
+                  <span class="text-white font-bold text-xl">DRY</span>
+                  <span class="text-white/40 text-xs">COLD FILTERED</span>
+                </div>
+              </div>
+           </div>
+        </div>
+      </div>
+      </div>
+  </section>
+  
+  <script>
+    // --- 1. KINETIC TYPOGRAPHY (Generative Text) ---
+    const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const words = ["HANDLE IT.", "DRY.", "CRISP.", "LEMON."]; // Updated words for Savanna
+    let wordIndex = 0;
+    
+    const target = document.getElementById("scramble-text");
+
+    // Scramble Effect Function
+    const scramble = (newWord) => {
+      let iteration = 0;
+      clearInterval(target.interval);
+
+      target.interval = setInterval(() => {
+        target.innerText = newWord
+          .split("")
+          .map((letter, index) => {
+            if(index < iteration) return newWord[index];
+            return letters[Math.floor(Math.random() * 26)];
+          })
+          .join("");
+
+        if(iteration >= newWord.length){ 
+          clearInterval(target.interval);
+        }
+
+        iteration += 1 / 3;
+      }, 30);
+    }
+
+    setTimeout(() => scramble(words[wordIndex]), 100); 
+
+    setInterval(() => {
+      wordIndex = (wordIndex + 1) % words.length;
+      scramble(words[wordIndex]);
+    }, 4000);
+
+    target.onmouseover = event => {  
+      scramble(words[wordIndex]); // Re-scramble the current word
+    }
+
+
+    // --- 2. IMAGE SLIDER LOGIC ---
+    let sliderInterval;
+    const sliderImg = document.getElementById('slider-img');
+    
+    // **UPDATED**: Relative paths to local PNG files in an 'images' folder
+    const images = [
+      '1.png', 
+      '2.png', 
+      '5.png'
+    ];
+    let imgIndex = 0;
+    
+    // Function to start the slider animation
+    const startSlider = (imageArray, intervalTime = 4000) => {
+        if (sliderInterval) clearInterval(sliderInterval); 
+        if (imageArray.length === 0) return; 
+
+        // Function to update the image
+        const updateImage = () => {
+            // Out transition
+            sliderImg.style.opacity = 0; 
+            sliderImg.style.transform = "scale(1.0)"; // Shrink slightly
+            
+            setTimeout(() => {
+                // Change source
+                imgIndex = (imgIndex + 1) % imageArray.length;
+                sliderImg.src = imageArray[imgIndex];
+                
+                // In transition
+                sliderImg.style.opacity = 1; 
+                sliderImg.style.transform = "scale(1.1)"; // Zoom in
+            }, 500); // Half the transition time
+        };
+
+        // Initial image load
+        sliderImg.src = imageArray[0];
+        sliderImg.style.transform = "scale(1.1)"; // Set initial scale for first image
+
+        sliderInterval = setInterval(updateImage, intervalTime);
+    }
+    
+    // Start with local PNG links if the element exists
+    if (sliderImg) {
+        startSlider(images);
+    }
+    // --- END IMAGE SLIDER LOGIC ---
+  </script>
+
+  <script>
+    const sketch = (p) => {
+      let particles = [];
+      const numParticles = 1000; 
+      const noiseScale = 0.012; 
+      
+      p.setup = () => {
+        const c = p.createCanvas(p.windowWidth, p.windowHeight);
+        c.parent('p5-container');
+        
+        for(let i = 0; i < numParticles; i ++) {
+          particles.push(p.createVector(p.random(p.width), p.random(p.height)));
+        }
+        
+        p.background(10, 10, 10); 
+      };
+
+      p.windowResized = () => {
+        p.resizeCanvas(p.windowWidth, p.windowHeight);
+        p.background(10, 10, 10);
+      };
+
+      p.draw = () => {
+        p.noStroke();
+        p.fill(10, 10, 10, 15); 
+        p.rect(0, 0, p.width, p.height);
+
+        p.stroke(255, 215, 0, 120); 
+        p.strokeWeight(1);
+
+        for(let i = 0; i < numParticles; i++) {
+          let pos = particles[i];
+          
+          let n = p.noise(pos.x * noiseScale, pos.y * noiseScale, p.frameCount * 0.003);
+          let a = p.TWO_PI * n * 5; 
+
+          pos.x += p.cos(a) * 1.5; 
+          pos.y += p.sin(a) * 1.5;
+
+          if(!onScreen(pos)) {
+            pos.x = p.random(p.width);
+            pos.y = p.random(p.height);
+          }
+
+          p.point(pos.x, pos.y);
+        }
+      };
+
+      function onScreen(v) {
+        return v.x >= 0 && v.x <= p.width && v.y >= 0 && v.y <= p.height;
+      }
+    };
+
+    new p5(sketch);
+  </script>
+</body>
+</html>
